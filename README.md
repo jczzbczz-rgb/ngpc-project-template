@@ -1,6 +1,6 @@
 ## DESCRIPTION
 
-<img title="" src="http://neogeopocket.es/wp-content/uploads/ngpc-template.png" alt="" data-align="center">
+<span style="text-align:center;"><img title="" src="http://neogeopocket.es/wp-content/uploads/ngpc-template.png" alt="" data-align="center" style="width: 60%;"></span>
 
 A base template for developing software and games for SNK's handheld console, Neo Geo Pocket and Neo Geo Pocket Color.
 
@@ -17,7 +17,13 @@ It has:
 
 #### Windows
 
-- Install [cygwin](https://www.cygwin.com/install.html) in a convenient path such as C:\cygwin64. In the installation process, in the **packages** section, **make sure to install the make package**. To do this, in the package finder (top left), select View: Full and in Search: type make. A fairly extensive list will appear, but you should only select the one where the package name says make and its description will say something like **'The GNU version of the 'make' utility'**.
+- Open a new PowerShell command prompt and run the next command:
+
+```bash
+winget install GnuWin32.Make
+```
+
+- Once you had installed it, modify the environmnet var named PATH and add C:\Program Files (x86)\GnuWin32\bin to it.
 
 #### GNU/Linux
 
@@ -31,8 +37,7 @@ It has:
 
 On both Windows and Linux, the first thing you must do is to install the compiler for the Toshiba T900 chip. For them you must download the zip file that I link you here according to your operating system and unzip in a path that is easily accessible. On Windows you can use something like **C:/ngpcbins** and on GNU/Linux something like /**home/[user]/ngpcbins**.
 
-- [Compiler for Windows](https://www.dropbox.com/s/iel2jd4gg50zm7b/ngpcbins.zip?dl=0)
-- [GNU/Linux compiler](https://www.dropbox.com/s/ky3w4e8ltc7zb16/ngpcbins.tar.gz?dl=0)
+You have the compiler .zip file in [install folder](https://github.com/ameliandev/ngpc-project-template/tree/main/install)
 
 ## COMPILATION
 
