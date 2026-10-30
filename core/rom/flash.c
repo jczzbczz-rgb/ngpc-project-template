@@ -6,7 +6,7 @@
  * Para los cartuchos de 16Mb, se usa el Offset 0x1FA000 y block_nb 0x21
  * Para los cartuchos de 32Mb, se usa el Offset 0x3FA000 y block_nb 0x44
 */
-u32 gamedata[256];
+u32 gamedata[GAMEDATA_LEN];
 
 //#define	MAGIC_NB	0xcafebabe	// java rules ! -> Ya existe este define en library.c
 
@@ -73,7 +73,7 @@ void LoadGame()
 	//u32 *ptr = (u32*)(0x200000+0x3FA000);
 	
 	if(existsGameData() == 1) {
-		for (i=0;i<64;i++) {
+		for (i=0;i<GAMEDATA_LEN;i++) {
 			gamedata[i] = ptr[i];
 		}
 	}
@@ -87,7 +87,7 @@ void SetGameData()
 	u8 i;
 	gamedata[0] = MAGIC_NB;
 	
-	for (i = 1; i < 64; i++) {
+	for (i = 1; i < GAMEDATA_LEN; i++) {
 		gamedata[i] = 0;
 	}
 }
