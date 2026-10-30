@@ -1,0 +1,263 @@
+```
+╔════════════════════════════════════════════════════════════════════════════╗
+║                   NGP/NGPC Game Development - Claude Setup                ║
+║                              ✅ COMPLETE                                   ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+ngp-template/
+│
+├── 📁 .claude/ ⭐ MAIN CONFIGURATION
+│   ├── 📄 instructions.md
+│   │   └─► Claude's role & behavior for this project
+│   │
+│   ├── 📚 Documentation Files
+│   │   ├── README.md (How to use .claude/)
+│   │   ├── PROJECT_REFERENCE.md (Quick project facts)
+│   │   ├── SKILLS_MANIFEST.md (Skills guide)
+│   │   └── SETUP_CHECKLIST.md (Setup verification)
+│   │
+│   └── 📁 skills/ (4 Specialized Skills)
+│       ├── 🔧 ngp-technical-docs/
+│       │   └─► Hardware, CPU, memory, graphics, sound
+│       │
+│       ├── 📖 framework-and-libraries/
+│       │   └─► library.h APIs, code patterns, examples
+│       │
+│       ├── 🎮 game-development/
+│       │   └─► Game loops, sprites, collision, optimization
+│       │
+│       └── 🛠️ debugging-compilation/
+│           └─► Build errors, ROM size, performance, debug
+│
+├── 📁 official-docs/ 👈 YOUR DOCS GO HERE
+│   ├── CPU_SPECS.md (or organized in subfolders)
+│   ├── MEMORY_MAP.md
+│   ├── GRAPHICS_ASIC.md
+│   ├── images/
+│   └── ... (all technical documentation)
+│
+├── 📁 core/
+├── 📁 samples/
+├── 📁 bin/ (build artifacts)
+├── 🔨 compile.bat
+├── 📄 main.c
+├── 📄 library.h
+└── 📄 library.c
+
+═══════════════════════════════════════════════════════════════════════════════
+```
+
+## What Was Created
+
+### 1️⃣ Main Configuration: `.claude/`
+The `.claude` folder is Claude's configuration for this project. It contains:
+
+**Files Created:**
+- ✅ `instructions.md` (1.2 KB)
+  - Your role: Specialized NGP/NGPC game development agent
+  - Scope: Hardware-aware, framework-aware assistance
+  - Constraints: Z80 limitations, memory budget awareness
+
+- ✅ `README.md` (4.5 KB)
+  - Complete guide on how to use the .claude folder
+  - Explains where documentation should go
+  - Workflow examples
+
+- ✅ `PROJECT_REFERENCE.md` (6 KB)
+  - Quick reference for the project
+  - Directory structure explained
+  - Hardware constraints
+  - Build process overview
+
+- ✅ `SKILLS_MANIFEST.md` (5 KB)
+  - Documentation of all 4 skills
+  - When to use each skill
+  - Resources each skill accesses
+
+- ✅ `SETUP_CHECKLIST.md` (5 KB)
+  - Setup verification steps
+  - Next steps (especially documentation)
+  - Troubleshooting guide
+
+### 2️⃣ Four Specialized Skills: `.claude/skills/`
+
+Each skill is a `.md` file with YAML frontmatter that helps Claude specialize:
+
+#### Skill 1: `ngp-technical-docs/` 🔧
+**Purpose:** Hardware & Architecture  
+**Knows about:**
+- Z80 CPU specifications
+- Memory map and VRAM layout
+- Graphics ASIC capabilities
+- Sound system specs
+- Cartridge format
+- Timing and interrupts
+
+**Access:** `official-docs/`
+
+#### Skill 2: `framework-and-libraries/` 📖
+**Purpose:** Project APIs  
+**Knows about:**
+- `library.h` function signatures
+- `library.c` implementation
+- Code patterns and examples
+- Framework initialization
+- Graphics, input, sound APIs
+
+**Access:** `library.h`, `library.c`, `samples/`
+
+#### Skill 3: `game-development/` 🎮
+**Purpose:** Game Architecture & Patterns  
+**Knows about:**
+- Game loop structure
+- Sprite management & pooling
+- Collision detection
+- Game state machines
+- Performance optimization
+- Animation techniques
+
+**Access:** `main.c`, `samples/`, hardware specs
+
+#### Skill 4: `debugging-compilation/` 🛠️
+**Purpose:** Build & Optimization  
+**Knows about:**
+- Compilation errors and fixes
+- ROM size optimization
+- Performance profiling
+- Linker configuration
+- Emulator debugging
+- Build artifacts
+
+**Access:** `compile.bat`, `ngpc.lcf`, `makefile`
+
+### 3️⃣ Documentation Directory: `official-docs/`
+**Status:** ✅ Created and ready  
+**Purpose:** Your NGP/NGPC technical documentation  
+**Current state:** Empty (waiting for your docs)
+
+## How It Works
+
+```
+You Ask: "How do I implement sprite animation?"
+         ↓
+Claude Loads:
+  - copilot-instructions.md (your role)
+  - game-development skill (patterns)
+  - framework-and-libraries skill (APIs)
+         ↓
+Claude Responds:
+  - Code example using library functions
+  - Optimization tips for Z80
+  - Reference to hardware constraints
+```
+
+## Next: Add Your Documentation
+
+This is the CRITICAL step. Without it, Claude won't have specific hardware knowledge.
+
+### Step 1: Gather Documentation
+Find these resources:
+- NGP/NGPC hardware datasheets
+- CPU (Z80) specifications
+- Memory map documentation
+- Graphics ASIC reference
+- Sound system specs
+- Cartridge format details
+- Any technical diagrams or images
+
+### Step 2: Organize into official-docs/
+**Recommended Structure (Simple):**
+```
+official-docs/
+├── CPU_Z80_REFERENCE.md
+├── MEMORY_MAP.md
+├── GRAPHICS_ASIC.md
+├── SOUND_SYSTEM.md
+├── CARTRIDGE_FORMAT.md
+├── TIMING_SPECIFICATIONS.md
+└── images/
+    ├── block-diagram.png
+    ├── memory-map.png
+    └── ...
+```
+
+### Step 3: Verify
+Ask Claude: "How much VRAM for sprites?"
+- If it answers correctly → ✅ Documentation is accessible
+- If it says "I don't know" → ❌ Documentation needs placement/format
+
+## Usage Examples
+
+### Example 1: Ask About Code
+```
+You: "I need to optimize my game loop. It's running slow."
+
+Claude: (Automatically uses debugging-compilation + game-development)
+→ "Your 6.144 MHz Z80 is tight. Let me see your code...
+   Here's how to optimize:
+   1. Cache frequently accessed data
+   2. Minimize function calls in update loop
+   3. Profile these specific operations..."
+```
+
+### Example 2: Ask About API
+```
+You: "How do I draw a sprite?"
+
+Claude: (Automatically uses framework-and-libraries)
+→ "Use library.h's sprite_draw() function.
+   Here's the signature:
+   void sprite_draw(sprite_t *s, int x, int y);
+   
+   Example from samples/..."
+```
+
+### Example 3: Ask About Hardware
+```
+You: "What's the sprite VRAM layout?"
+
+Claude: (Automatically uses ngp-technical-docs + official-docs/)
+→ "According to the official specs:
+   - Sprite VRAM: [specific address range]
+   - Max sprites: [number]
+   - Max size: [dimensions]"
+```
+
+## Verification Checklist
+
+Before you start developing:
+
+- [ ] `.claude/` folder exists with all files (verified ✅)
+- [ ] `official-docs/` folder exists (verified ✅)
+- [ ] You've placed your technical documentation in `official-docs/`
+- [ ] You can ask Claude a hardware question and get an answer
+- [ ] Skills appear when you type `/` in Claude chat
+- [ ] Claude mentions NGP/NGPC context when you ask about project code
+
+## Files Ready to Read
+
+These are your immediate next reads:
+1. `.claude/README.md` - Full guide
+2. `.claude/PROJECT_REFERENCE.md` - Project structure
+3. `.claude/SETUP_CHECKLIST.md` - Verification steps
+4. `PROJECT_REFERENCE.md` (root) - Code organization
+
+## Ready to Code?
+
+✅ **Claude Setup Complete**  
+⏳ **Add Documentation to official-docs/**  
+✅ **Then Start Developing!**
+
+When you're ready to code:
+1. Read your documentation quickly
+2. Check `main.c` to understand game structure
+3. Start implementing features
+4. Ask Claude for help - it has full project context
+5. Use Claude for optimization, debugging, pattern guidance
+
+---
+
+**Setup Completed**: 2026-10-22  
+**System Status**: ✅ Ready (awaiting your documentation)  
+**Next Action**: Organize and place NGP/NGPC technical docs in `official-docs/`
+```

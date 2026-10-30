@@ -16,18 +16,20 @@ $(NAME).ngp: makefile ngpc.lcf $(OBJS)
 	cc900 -c -O3 $< -o $@
 
 clean:
-	@if exist $(OUTPUT_DIR) (del /Q $(OUTPUT_DIR)\*.abs 2>NUL) else (echo $(OUTPUT_DIR) not found)
-	@if exist $(OUTPUT_DIR) (del /Q $(OUTPUT_DIR)\*.map 2>NUL) else (echo $(OUTPUT_DIR) not found)
-	@if exist $(OUTPUT_DIR) (del /Q $(OUTPUT_DIR)\*.s24 2>NUL) else (echo $(OUTPUT_DIR) not found)
-	@if exist $(OUTPUT_DIR) (del /Q $(OUTPUT_DIR)\*.ngc 2>NUL) else (echo $(OUTPUT_DIR) not found)
-	@if exist $(OUTPUT_DIR) (del /Q $(OUTPUT_DIR)\*.ngp 2>NUL) else (echo $(OUTPUT_DIR) not found)
-	@if exist $(OUTPUT_DIR) (del /Q $(OUTPUT_DIR)\*.map 2>NUL) else (echo $(OUTPUT_DIR) not found)
-	@if exist $(OUTPUT_DIR) (del /Q $(OUTPUT_DIR)\*.rel 2>NUL) else (echo $(OUTPUT_DIR) not found)
+	@if exist "$(OUTPUT_DIR)\*.abs" del /f $(OUTPUT_DIR)\*.abs
+	@if exist "$(OUTPUT_DIR)\*.map" del /f $(OUTPUT_DIR)\*.map
+	@if exist "$(OUTPUT_DIR)\*.s24" del /f $(OUTPUT_DIR)\*.s24
+	@if exist "$(OUTPUT_DIR)\*.ngc" del /f $(OUTPUT_DIR)\*.ngc
+	@if exist "$(OUTPUT_DIR)\*.ngp" del /f $(OUTPUT_DIR)\*.ngp
+	@if exist "$(OUTPUT_DIR)\*.map" del /f $(OUTPUT_DIR)\*.map
+	@if exist "$(OUTPUT_DIR)\*.rel" del /f $(OUTPUT_DIR)\*.rel
+
+
 
 move_files:
 	@if not exist "$(OUTPUT_DIR)" mkdir $(OUTPUT_DIR)
-	@if exist "$(NAME).ngp" move /Y "$(NAME).ngp" "$(OUTPUT_DIR)\$(NAME).ngc" > NUL
-	@if exist "$(NAME).abs" move /Y "$(NAME).abs" "$(OUTPUT_DIR)\$(NAME).abs" > NUL
-	@if exist "$(NAME).rel" move /Y "$(NAME).rel" "$(OUTPUT_DIR)\$(NAME).rel" > NUL
-	@if exist "$(NAME).s24" move /Y "$(NAME).s24" "$(OUTPUT_DIR)\$(NAME).s24" > NUL
-	@if exist "$(NAME).map" move /Y "$(NAME).map" "$(OUTPUT_DIR)\$(NAME).map" > NUL
+	@if exist "$(NAME).ngp" @move /y $(NAME).ngp $(OUTPUT_DIR)\$(NAME).ngc
+	@if exist "$(NAME).abs" @move /y $(NAME).abs $(OUTPUT_DIR)\$(NAME).abs
+	@if exist "$(NAME).rel" @move /y $(NAME).rel $(OUTPUT_DIR)\$(NAME).rel
+	@if exist "$(NAME).s24" @move /y $(NAME).s24 $(OUTPUT_DIR)\$(NAME).s24
+	@if exist "$(NAME).map" @move /y $(NAME).map $(OUTPUT_DIR)\$(NAME).map

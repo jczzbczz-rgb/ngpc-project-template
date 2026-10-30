@@ -37,8 +37,7 @@ winget install GnuWin32.Make
 
 On both Windows and Linux, the first thing you must do is to install the compiler for the Toshiba T900 chip. For them you must download the zip file that I link you here according to your operating system and unzip in a path that is easily accessible. On Windows you can use something like **C:/ngpcbins** and on GNU/Linux something like /**home/[user]/ngpcbins**.
 
-- [Compiler for Windows](https://www.dropbox.com/s/iel2jd4gg50zm7b/ngpcbins.zip?dl=0)
-- [GNU/Linux compiler](https://www.dropbox.com/s/ky3w4e8ltc7zb16/ngpcbins.tar.gz?dl=0)
+You have the compiler .zip file in [install folder](https://github.com/ameliandev/ngpc-project-template/tree/main/install)
 
 ## COMPILATION
 
