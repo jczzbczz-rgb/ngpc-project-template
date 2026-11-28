@@ -4,6 +4,13 @@
 
 A base template for developing software and games for SNK's handheld console, Neo Geo Pocket and Neo Geo Pocket Color.
 
+The current template build is a playable `MINEPOCKET` prototype:
+
+- Move the block cursor with the D-pad.
+- Press A to place the selected block.
+- Press B to dig/remove a block.
+- Press Option to cycle between grass, dirt, stone, wood, and leaves.
+
 In addition, this template has been created to develop your games/homebrew for this console, as it offers a quick access to the compilation and execution elements.
 
 It has:
